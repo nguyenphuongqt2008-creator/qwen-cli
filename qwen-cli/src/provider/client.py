@@ -18,7 +18,7 @@ import requests
 @dataclass
 class ProviderConfig:
     """Configuration for the provider client."""
-    base_url: str = "https://dashscope.aliyuncs.com/api/v1"
+    base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     api_key: str = ""
     model: str = "qwen-plus"
     timeout: int = 60

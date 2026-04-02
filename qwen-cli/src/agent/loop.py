@@ -114,7 +114,7 @@ For shell commands, be explicit about what each command does."""
         self.shell = ShellRunner(working_dir=self.working_dir)
         self.patch_generator = PatchGenerator()
         self.patch_applier = PatchApplier(str(working_dir))
-        self.planner = Plannner()
+        self.planner = Planner()
         self.verifier = Verifier()
         
         # State
