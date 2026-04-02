@@ -47,10 +47,23 @@ def login(ctx):
     console.print("The token will be stored securely and never printed in logs.")
     console.print("")
     
-    # Prompt for token (hidden input)
-    token = Prompt.ask("API Token", password=True)
+    # Check for environment variable first
+    import os
+    env_token = os.environ.get("QWEN_API_KEY") or os.environ.get("QWEN_API_KEY_TEST")
     
-    if not token or len(token.strip()) < 10:
+    if env_token:
+        console.print("[dim]Using token from QWEN_API_KEY environment variable.[/dim]\n")
+        token = env_token.strip()
+    else:
+        # Use getpass for secure input (works across all Python versions)
+        import getpass
+        try:
+            token = getpass.getpass("API Token: ").strip()
+        except Exception:
+            # Fallback for environments where getpass might fail
+            token = input("API Token: ").strip()
+    
+    if not token or len(token) < 10:
         console.print("[red]Error: Invalid token format.[/red]")
         sys.exit(1)
     
